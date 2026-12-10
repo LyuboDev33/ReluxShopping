@@ -35,10 +35,7 @@ class ProductService
             $query->whereHas('attributeValues', function ($query) use ($attributeTypeSlug, $attributeValueSlug) {
                     $query->where('slug', $attributeValueSlug)
                         ->whereHas('type', function ($query) use ($attributeTypeSlug) {
-                                $query->where(
-                                    'slug',
-                                    $attributeTypeSlug
-                                );
+                                $query->where('slug', $attributeTypeSlug);
                             }
                         );
                 }
@@ -55,11 +52,9 @@ class ProductService
             $query->where('stock', '>', 0);
         }
 
-
-        if ($request->stock === 'out_of_stock') {
-            $query->where('stock', '<=', 0);
-        }
-
+        // if ($request->stock === 'out_of_stock') {
+        //     $query->where('stock', '<=', 0);
+        // }
 
         return $query;
     }

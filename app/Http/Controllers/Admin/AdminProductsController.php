@@ -26,10 +26,35 @@ class AdminProductsController extends Controller
     public function index()
     {
         $products = Product::with(['categories', 'attributeValues'])
+            ->where('stock', '>', 0)
             ->latest()
             ->paginate(15);
 
         return view('admin.Products.Index', compact('products'));
+    }
+
+
+    /** Return all products */
+    public function indexInactive()
+    {
+        $products = Product::with(['categories', 'attributeValues'])
+            ->where('stock', '<=', 0)
+            ->latest()
+            ->paginate(15);
+
+        return view('admin.Products.Index', compact('products'));
+    }
+
+    /** Activate product */
+    public function activate(Product $product)
+    {
+        Product::whereKey($product->id)
+            ->where('stock', '<=', 0)
+            ->update(['stock' => 1]);
+
+        return response()->json([
+            'status' => 'success',
+        ]);
     }
 
     /** Return the category tree
@@ -315,6 +340,7 @@ class AdminProductsController extends Controller
      */
     public function destroy(Product $product)
     {
+        dd($product);
         $product->delete();
 
         return redirect()

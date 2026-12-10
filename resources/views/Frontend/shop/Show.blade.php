@@ -167,7 +167,7 @@
 
 
                         @if ((int) $product->stock > 0)
-                        
+
                             <div class="product-details__buttons mt-3 text-center">
                                 <div class="product-details__buttons-2">
 

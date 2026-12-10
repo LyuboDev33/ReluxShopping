@@ -687,7 +687,7 @@
                                         <div class="splide__slide">
                                             <div class="alert alert-info text-center">
 
-                                                @if ($category)
+                                                @if (empty($category))
                                                     Няма налични продукти с филтрите, които сте избрали.
                                                 @else
                                                     Все още няма налични продукти.

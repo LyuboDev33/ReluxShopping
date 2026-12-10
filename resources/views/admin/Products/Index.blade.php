@@ -1,34 +1,35 @@
 <x-backend>
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
-    <h3 class="mb-0">Всички продукти админ табло</h3>
 
-    <div class="product-search-bar d-flex gap-2">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
-        <div class="position-relative">
-            <i class="fa-solid fa-magnifying-glass product-search-icon"></i>
-            <input
-                type="text"
-                class="form-control product-search-input"
-                placeholder="Търси по име">
+        <h3 class="mb-0">Всички продукти админ табло</h3>
+
+        <a class="btn btn-info" href="{{ route('admin.products.index.inactive') }}">
+            Виж неактивните продукти
+
+        </a>
+
+        <div class="product-search-bar d-flex gap-2">
+
+            <div class="position-relative">
+                <i class="fa-solid fa-magnifying-glass product-search-icon"></i>
+                <input type="text" class="form-control product-search-input" placeholder="Търси по име">
+            </div>
+
+            <div class="position-relative">
+                <i class="fa-solid fa-barcode product-search-icon"></i>
+                <input type="text" class="form-control product-search-input" placeholder="Търси по каталожен номер">
+            </div>
+
         </div>
 
-        <div class="position-relative">
-            <i class="fa-solid fa-barcode product-search-icon"></i>
-            <input
-                type="text"
-                class="form-control product-search-input"
-                placeholder="Търси по каталожен номер">
-        </div>
+        <a class="btn btn-secondary rounded-pill px-4" href="{{ route('admin.products.create') }}">
+            <i class="fa-solid fa-plus me-2"></i>
+            Създай продукт
+        </a>
 
     </div>
-
-    <a class="btn btn-secondary rounded-pill px-4" href="{{ route('admin.products.create') }}">
-        <i class="fa-solid fa-plus me-2"></i>
-        Създай продукт
-    </a>
-
-</div>
     <hr>
 
     {{-- Flash messages --}}
@@ -67,87 +68,7 @@
                         <div class="product__all">
                             <div class="row">
 
-                                @forelse ($products as $product)
-                                    <!--Product All Single Start-->
-                                    <div class="col-xl-3 col-lg-4 col-md-6">
-                                        <div class="product__all-single shadow bg-white">
-                                            <div class="product__all-img">
-                                                @if ($product->main_image)
-                                                    <img src="{{ asset('assets/images/products/' . $product->main_image) }}"
-                                                        alt="{{ $product->name }}" />
-                                                    <img src="{{ asset('assets/images/products/' . $product->main_image) }}"
-                                                        alt="{{ $product->name }}" />
-                                                @else
-                                                    <img src="{{ asset('assets/images/shop/shop-product-1-1.jpg') }}"
-                                                        alt="{{ $product->name }}" />
-                                                    <img src="{{ asset('assets/images/shop/shop-product-1-1.jpg') }}"
-                                                        alt="{{ $product->name }}" />
-                                                @endif
-                                            </div>
-                                            <div class="product__all-content">
-
-
-                                                <h4 class="product__all-title">
-                                                    <a href="{{ route('admin.products.show', $product->slug) }}">
-                                                        {{ $product->name }}
-                                                    </a>
-                                                </h4>
-
-                                                <p class="product__all-price">
-                                                    @if ($product->discount)
-                                                        <del class="text-muted me-2">
-                                                            {{ number_format($product->price, 2) }} €
-                                                        </del>
-
-                                                        <span class="text-danger">
-                                                            {{ number_format($product->price - ($product->price * $product->discount) / 100, 2) }}
-                                                            €
-                                                        </span>
-                                                        (-{{ $product->discount }}%)
-                                                    @else
-                                                        {{ number_format($product->price, 2) }} €
-                                                    @endif
-                                                </p>
-                                                {{-- Categories --}}
-                                                @if ($product->categories->isNotEmpty())
-                                                    <p class="small text-muted mb-1">
-                                                        {{ $product->categories->pluck('name')->join(', ') }}
-                                                    </p>
-                                                @endif
-
-
-
-                                                <div class="product__all-btn-box d-flex gap-2 flex-column pe-3 ps-3">
-                                                    <a class="btn btn-info  p-2 text-white rounded-pill"
-                                                        href="{{ route('admin.products.show', $product->slug) }}">
-                                                        Редактирай
-                                                    </a>
-
-                                                    <form action="{{ route('admin.products.destroy', $product) }}"
-                                                        method="POST"
-                                                        onsubmit="return confirm('Сигурен ли си, че искаш да изтриеш този продукт?');"
-                                                        class="m-0">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit"
-                                                            class="btn btn-danger text-white btn-outline-danger btn-sm rounded-5 p-2 w-100">
-                                                            Изтрий
-                                                        </button>
-                                                    </form>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!--Product All Single End-->
-                                @empty
-                                    <div class="col-12">
-                                        <div class="alert alert-info">
-                                            Все още няма създадени продукти.
-                                            <a href="{{ route('admin.products.create') }}">Създай първия</a>.
-                                        </div>
-                                    </div>
-                                @endforelse
+                                @include('admin.components.admin-products', $products)
 
                             </div>
                         </div>
@@ -166,6 +87,102 @@
             </div>
         </div>
     </section>
+
+
     <!--Product End-->
+    <dialog id="activate-product-modal" class="activate-product-modal">
+
+        <div class="activate-modal-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h4>Активиране на продукт</h4>
+
+        <p>Сигурни ли сте, че искате да направите този продукт активен?</p>
+
+        <input type="hidden" id="activate-product-id">
+        <input type="hidden" id="activate-product-url">
+        <input type="hidden" id="activate-product-token" value="{{ csrf_token() }}">
+
+        <div id="activate-product-error" class="text-danger mb-3" role="alert"></div>
+
+        <div class="activate-modal-actions">
+            <button type="button" id="cancel-product-activation" class="activate-modal-cancel">
+                Отказ
+            </button>
+
+            <button type="button" id="confirm-product-activation" class="activate-modal-confirm">
+                Да, активирай
+            </button>
+        </div>
+
+    </dialog>
+
+    <script>
+        $(document).ready(function() {
+
+            const modal = $('#activate-product-modal')[0];
+
+            $(document).on('click', '.activate-product-btn', function() {
+                $('#activate-product-id').val($(this).data('product-id'));
+                $('#activate-product-url').val($(this).data('url'));
+                $('#activate-product-error').text('');
+
+                modal.showModal();
+            });
+
+            $('#cancel-product-activation').on('click', function() {
+                modal.close();
+            });
+
+            $('#confirm-product-activation').on('click', function() {
+
+                const productId = $('#activate-product-id').val();
+                const url = $('#activate-product-url').val();
+                const button = $(this);
+
+                button.prop('disabled', true).text('Активиране...');
+                $('#cancel-product-activation').prop('disabled', true);
+                $('#activate-product-error').text('');
+
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        _token: $('#activate-product-token').val()
+                    },
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            modal.close();
+
+                            $('#product-' + productId).fadeOut(600, function() {
+                                $(this).remove();
+                            });
+                        } else {
+                            $('#activate-product-error').text(
+                                'Възникна грешка при активирането.');
+                        }
+                    },
+                    error: function() {
+                        $('#activate-product-error').text(
+                            'Възникна грешка. Моля, опитайте отново.');
+                    },
+                    complete: function() {
+                        button.prop('disabled', false).text('Да, активирай');
+                        $('#cancel-product-activation').prop('disabled', false);
+                    }
+                });
+
+            });
+
+            $(modal).on('cancel', function(event) {
+                if ($('#confirm-product-activation').prop('disabled')) {
+                    event.preventDefault();
+                }
+            });
+
+        });
+    </script>
 
 </x-backend>

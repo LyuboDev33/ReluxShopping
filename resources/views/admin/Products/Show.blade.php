@@ -2,21 +2,24 @@
 
     <div class="d-flex flex-column flex-md-row gap-3 justify-content-between">
         <h3>Редактиране на продукт: <br> {{ $product->name }}</h3>
-        <div class="d-flex flex-column flex-md-row gap-3 align-items-start">
 
+        <div class="d-flex flex-column flex-md-row gap-3 align-items-start">
 
             <a target="_blank" class="btn btn-info p-2 rounded-5 text-white"
                 href="{{ route('shop.show', $product->slug) }}">
                 Преглед на продукта
             </a>
+
             <a class="btn btn-secondary p-2 rounded-5" href="{{ route('admin.products.index') }}">
                 Назад към всички
             </a>
+
             {{-- <button type="button" class="btn btn-primary rounded-5 px-4 mb-3" id="openProductVariantSidebar">
                 Добави вариант
             </button> --}}
         </div>
     </div>
+
     <hr>
 
     {{-- ================= FLASH MESSAGES ================= --}}
@@ -34,6 +37,7 @@
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
+
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
@@ -101,19 +105,23 @@
                 {{-- ================= BASIC INFO ================= --}}
                 <div class="col-lg-3">
                     <label>Име на продукта</label>
-                    <input type="text" name="name" class="form-control" value="{{ old('name', $product->name) }}"
-                        required>
+
+                    <input type="text" name="name" class="form-control"
+                        value="{{ old('name', $product->name) }}" required>
                 </div>
 
                 <div class="col-lg-3">
                     <label>SKU</label>
+
                     <input value="{{ $product->sku }}" type="text" name="sku" class="form-control" required>
                 </div>
 
                 <div class="col-lg-4">
                     <label>Категория</label>
+
                     <select name="category_id" class="form-control" required>
                         <option value="">Избери категория</option>
+
                         @foreach ($categories as $category)
                             <option value="{{ $category['id'] }}"
                                 {{ old('category_id', $product->category_id) == $category['id'] ? 'selected' : '' }}>
@@ -125,30 +133,35 @@
 
                 <div class="col-lg-1">
                     <label>Наличност</label>
+
                     <input type="text" name="stock" class="form-control"
                         value="{{ old('stock', $product->stock) }}">
                 </div>
 
                 <div class="col-lg-1">
                     <label>Отстъпка</label>
+
                     <input type="number" name="discount" class="form-control"
                         value="{{ old('discount', $product->discount) }}">
                 </div>
 
                 <div class="col-lg-6">
                     <label>Видео линк</label>
+
                     <input type="text" name="video_link" class="form-control"
                         value="{{ old('discount', $product->video_link) }}">
                 </div>
 
                 <div class="col-lg-12">
                     <label>Описание на продукта</label>
+
                     <textarea name="description" rows="4" class="form-control">{{ old('description', $product->description) }}</textarea>
                 </div>
 
                 {{-- ================= PRICING ================= --}}
                 <div class="col-lg-4">
                     <label>Цена</label>
+
                     <input type="number" step="0.01" name="price" class="form-control"
                         value="{{ old('price', $product->price) }}" required>
                 </div>
@@ -165,7 +178,10 @@
                     @endif
 
                     <input type="file" name="main_image" class="form-control" accept="image/*">
-                    <small class="text-muted">Качи нова снимка, за да замениш текущата.</small>
+
+                    <small class="text-muted">
+                        Качи нова снимка, за да замениш текущата.
+                    </small>
                 </div>
 
                 {{-- ================= GALLERY ================= --}}
@@ -174,50 +190,70 @@
 
                     @if (!empty($product->gallery))
                         <div class="mb-2 d-flex flex-wrap gap-2">
+
                             @foreach ($product->gallery as $galleryImage)
                                 <div class="gallery-img-bin">
+
                                     <img src="/assets/images/product_gallery/{{ $galleryImage }}"
                                         alt="{{ $galleryImage }}">
 
                                     <a href="/assets/images/product_gallery/{{ $galleryImage }}"
-                                        download="{{ $galleryImage }}" class="gallery-image-download">
+                                        download="{{ $galleryImage }}"
+                                        class="gallery-image-download">
                                         <i class="fa-solid fa-download"></i>
                                     </a>
 
-                                    <button type="button" class="gallery-img-bin__delete">
+                                    <button type="button"
+                                        class="gallery-img-bin__delete"
+                                        data-image="{{ $galleryImage }}">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
+
                                 </div>
                             @endforeach
+
                         </div>
                     @endif
 
                     <input type="file" name="gallery[]" class="form-control" accept="image/*" multiple>
-                    <small class="text-muted">Качването на нови снимки ще ги добави към съществуващите.</small>
-                </div>
 
+                    <small class="text-muted">
+                        Качването на нови снимки ще ги добави към съществуващите.
+                    </small>
+                </div>
 
                 @if ($attributeTypes->isNotEmpty())
                     <div class="col-lg-12">
                         <hr>
-                        <h5 class="mb-3">Атрибути на продукта</h5>
+
+                        <h5 class="mb-3">
+                            Атрибути на продукта
+                        </h5>
                     </div>
 
                     @foreach ($attributeTypes as $type)
                         <div class="col-lg-4">
+
                             <label for="attribute-{{ $type->id }}" class="form-label">
                                 {{ $type->name }}
                             </label>
 
-                            <select id="attribute-{{ $type->id }}" name="attribute_values[{{ $type->id }}]"
-                                class="form-select attribute-choice" data-placeholder="Започни да пишеш...">
-                                <option value="">Избери стойност</option>
+                            <select id="attribute-{{ $type->id }}"
+                                name="attribute_values[{{ $type->id }}]"
+                                class="form-select attribute-choice"
+                                data-placeholder="Започни да пишеш...">
+
+                                <option value="">
+                                    Избери стойност
+                                </option>
 
                                 @foreach ($type->values as $value)
-                                    <option value="{{ $value->value }}" @selected(old('attribute_values.' . $type->id, $selectedAttributes[$type->id] ?? '') === $value->value)>
+                                    <option value="{{ $value->value }}"
+                                        @selected(old('attribute_values.' . $type->id, $selectedAttributes[$type->id] ?? '') === $value->value)>
                                         {{ $value->value }}
                                     </option>
                                 @endforeach
+
                             </select>
 
                             @error('attribute_values.' . $type->id)
@@ -225,31 +261,34 @@
                                     {{ $message }}
                                 </div>
                             @enderror
+
                         </div>
                     @endforeach
                 @endif
 
                 {{-- ================= SUBMIT + DELETE ================= --}}
                 <div class="col-lg-12 d-flex justify-content-between mt-4">
+
                     <button type="submit" class="btn btn-primary rounded-5 px-4">
                         Запази промените
                     </button>
+
                 </div>
 
             </div>
+
         </form>
 
-        <form method="POST" action="{{ route('admin.products.destroy', $product->slug) }}"
-            onsubmit="return confirm('Сигурен ли си, че искаш да изтриеш този продукт?');" class="mt-3">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="btn btn-outline-danger rounded-5 px-4">
-                Изтрий продукта
-            </button>
-        </form>
+        <!--<form method="POST" action="{{ route('admin.products.destroy', $product->slug) }}"-->
+        <!--    onsubmit="return confirm('Сигурен ли си, че искаш да изтриеш този продукт?');" class="mt-3">-->
+        <!--    @csrf-->
+        <!--    @method('DELETE')-->
+        <!--    <button type="submit" class="btn btn-outline-danger rounded-5 px-4">-->
+        <!--        Изтрий продукта-->
+        <!--    </button>-->
+        <!--</form>-->
 
         <div class="product-variant-overlay"></div>
-
 
         {{-- <div class="product_variant">
 
@@ -322,21 +361,13 @@
 
                     const deleteButton = this;
                     const buttonParent = deleteButton.parentElement;
-                    const imageElement = buttonParent.querySelector('img');
-
-                    if (!imageElement) {
-                        alert('Снимката не беше намерена.');
-
-                        return;
-                    }
-
-                    const deletionImage = imageElement.alt;
+                    const deletionImage = deleteButton.dataset.image;
 
                     deleteButton.disabled = true;
 
                     $.ajax({
                         url: "{{ route('product.gallery-image.delete', $product) }}",
-                        type: "DELETE",
+                        type: "POST",
 
                         data: {
                             _token: document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
@@ -348,7 +379,8 @@
                         },
 
                         error: function(xhr) {
-                            alert(xhr.responseJSON?.message ??
+                            alert(
+                                xhr.responseJSON?.message ??
                                 'Възникна грешка при изтриването на снимката.'
                             );
                         },

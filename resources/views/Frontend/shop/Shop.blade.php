@@ -346,12 +346,12 @@
                                                             </button>
                                                         </div>
 
-                                                        @if ($product->stock <= 0)
+                                                        {{-- @if ($product->stock <= 0)
                                                             <span
                                                                 class="alert bg-danger rounded-pill px-3 py-2 text-white">
                                                                 Няма наличност
                                                             </span>
-                                                        @endif
+                                                        @endif --}}
 
                                                     </div>
 

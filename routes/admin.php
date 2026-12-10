@@ -27,13 +27,15 @@ Route::prefix('admin')
 
         Route::prefix('products')->group(function () {
             Route::get('/', [AdminProductsController::class, 'index'])->name('admin.products.index');
+            Route::get('/inactive',  [AdminProductsController::class, 'indexInactive'])->name('admin.products.index.inactive');
             Route::get('/create-product-view', [AdminProductsController::class, 'createProductView'])->name('admin.products.create');
-            Route::get('/{slug}', [AdminProductsController::class, 'show'])->name('admin.products.show');
+            Route::get('/show/{slug}', [AdminProductsController::class, 'show'])->name('admin.products.show');
             Route::post('/create/{product?}', [AdminProductsController::class, 'create'])->name('admin.product.create');
 
+            Route::post('/products/{product}/activate', [AdminProductsController::class, 'activate'])->name('admin.products.activate');
             Route::put('/{product}', [AdminProductsController::class, 'update'])->name('admin.product.update');
             Route::delete('/{product:slug}', [AdminProductsController::class, 'destroy'])->name('admin.products.destroy');
-            Route::delete('/gallery-image/delete/{product}', [AdminProductsController::class, 'deleteGalleryImage'])
+            Route::patch('/gallery-image/delete/{product}', [AdminProductsController::class, 'deleteGalleryImage'])
                   ->name('product.gallery-image.delete');
         });
 

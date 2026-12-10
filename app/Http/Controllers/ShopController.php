@@ -23,7 +23,6 @@ use Illuminate\View\View;
 class ShopController extends Controller
 {
     /** Show all products */
-    /** Show all products */
     public function index(Request $request)
     {
         if ($redirect = ShopService::filterLinks($request)) {
@@ -33,7 +32,7 @@ class ShopController extends Controller
         $query = Product::with([
             'categories',
             'attributeValues.type',
-        ]);
+        ])->where('stock', '>', 0);
 
         $filteredProducts = ProductService::filteredProducts($query, $request);
 
@@ -78,7 +77,9 @@ class ShopController extends Controller
         $query = Product::with([
             'categories',
             'attributeValues.type',
-        ])->whereHas('categories', function ($query) use ($categoryIds) {
+        ])
+        ->where('stock', '>', 0)
+        ->whereHas('categories', function ($query) use ($categoryIds) {
             $query->whereIn('category_id', $categoryIds);
         });
 
