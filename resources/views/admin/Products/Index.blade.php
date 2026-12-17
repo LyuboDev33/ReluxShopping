@@ -33,9 +33,9 @@
     <hr>
 
     {{-- Flash messages --}}
-    @if (session('success'))
+    @if (session('successDelete'))
         <div class="alert alert-success alert-dismissible fade show">
-            {{ session('success') }}
+            {{ session('successDelete') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif

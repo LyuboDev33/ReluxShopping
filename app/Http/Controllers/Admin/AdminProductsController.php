@@ -340,12 +340,11 @@ class AdminProductsController extends Controller
      */
     public function destroy(Product $product)
     {
-        dd($product);
         $product->delete();
 
         return redirect()
-            ->route('admin.products.index')
-            ->with('success', 'Продуктът беше изтрит.');
+            ->back()
+            ->with('successDelete', 'Продуктът беше изтрит.');
     }
 
     /**
